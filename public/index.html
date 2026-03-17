@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Medical Report Simplifier</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#070b12; --surface:#0d1422; --surface2:#111929;
+  --border:#1c2b42; --border2:#243347;
+  --text:#dde5f4; --muted:#546278; --muted2:#3d5068;
+  --accent:#4f8ef7; --accent2:#7c3aed;
+  --green:#10b981; --green-bg:rgba(16,185,129,.1); --green-bd:rgba(16,185,129,.25);
+  --orange:#f59e0b; --orange-bg:rgba(245,158,11,.1); --orange-bd:rgba(245,158,11,.25);
+  --red:#ef4444; --red-bg:rgba(239,68,68,.1); --red-bd:rgba(239,68,68,.25);
+  --blue-bg:rgba(79,142,247,.1); --blue-bd:rgba(79,142,247,.25);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(79,142,247,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,142,247,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+
+/* Header */
+header{padding:28px 0 22px;border-bottom:1px solid var(--border);margin-bottom:40px;}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.logo{width:46px;height:46px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 0 28px rgba(79,142,247,.3);}
+.htxt h1{font-size:20px;font-weight:700;letter-spacing:-.3px;
+  background:linear-gradient(120deg,#fff 50%,var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.htxt p{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.hbadges{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.badge{font-size:10.5px;font-weight:600;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+.badge.blue{background:var(--blue-bg);border:1px solid var(--blue-bd);color:#93c5fd;}
+.badge.green{background:var(--green-bg);border:1px solid var(--green-bd);color:#6ee7b7;}
+
+/* Upload zone */
+#uploadSection{margin-bottom:36px;}
+.drop-zone{border:2px dashed var(--border2);border-radius:20px;padding:52px 28px;
+  text-align:center;cursor:pointer;background:var(--surface);position:relative;overflow:hidden;
+  transition:border-color .2s,background .2s;}
+.drop-zone::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 30%,rgba(79,142,247,.06),transparent 65%);
+  opacity:0;transition:opacity .3s;}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--accent);}
+.drop-zone:hover::before,.drop-zone.drag-over::before{opacity:1;}
+.drop-icon{font-size:50px;display:block;margin-bottom:14px;filter:drop-shadow(0 0 14px rgba(79,142,247,.35));}
+.drop-zone h3{font-size:17px;font-weight:600;margin-bottom:6px;}
+.drop-zone p{color:var(--muted);font-size:13.5px;line-height:1.5;}
+.drop-zone .link{color:var(--accent);cursor:pointer;font-weight:500;}
+.drop-zone .link:hover{text-decoration:underline;}
+.format-tags{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.ftag{background:var(--surface2);border:1px solid var(--border);border-radius:6px;
+  padding:3px 9px;font-size:10.5px;color:var(--muted);font-family:'DM Mono',monospace;font-weight:500;letter-spacing:.4px;}
+#fileInput{display:none;}
+
+/* File preview */
+.fp{display:none;margin-top:14px;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:12px 16px;align-items:center;gap:12px;}
+.fp.show{display:flex;}
+.fp-icon{font-size:26px;flex-shrink:0;}
+.fp-meta{flex:1;min-width:0;}
+.fp-name{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fp-size{font-size:11.5px;color:var(--muted);margin-top:1px;}
+.fp-rm{background:none;border:none;cursor:pointer;color:var(--muted);font-size:17px;
+  padding:4px;border-radius:6px;transition:color .2s;flex-shrink:0;}
+.fp-rm:hover{color:var(--red);}
+
+/* Analyze button */
+.btn-analyze{width:100%;margin-top:14px;padding:16px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none;border-radius:14px;color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:16px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .2s;box-shadow:0 4px 24px rgba(79,142,247,.3);}
+.btn-analyze:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 32px rgba(79,142,247,.45);}
+.btn-analyze:disabled{opacity:.45;cursor:not-allowed;}
+
+/* Error */
+.error-box{display:none;background:var(--red-bg);border:1px solid var(--red-bd);
+  border-radius:12px;padding:14px 18px;margin-bottom:20px;
+  gap:10px;align-items:flex-start;font-size:13px;color:#fca5a5;line-height:1.6;}
+.error-box.show{display:flex;}
+.error-box .err-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+
+/* Loading */
+.loading{display:none;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:52px 28px;text-align:center;margin-bottom:28px;}
+.loading.show{display:block;}
+.spinner{width:52px;height:52px;border:3px solid var(--border2);
+  border-top-color:var(--accent);border-radius:50%;
+  animation:spin .75s linear infinite;margin:0 auto 20px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading h3{font-size:17px;font-weight:600;margin-bottom:6px;}
+.loading p{color:var(--muted);font-size:13px;}
+.progress-steps{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.ps-item{background:var(--surface2);border:1px solid var(--border);border-radius:20px;
+  padding:4px 12px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+.ps-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:.25;}50%{opacity:1;}}
+
+/* Results */
+#results{display:none;}
+#results.show{display:block;}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:18px;text-align:center;transition:transform .2s;}
+.stat-card:hover{transform:translateY(-2px);}
+.stat-card.g{border-color:var(--green-bd);background:var(--green-bg);}
+.stat-card.o{border-color:var(--orange-bd);background:var(--orange-bg);}
+.stat-card.r{border-color:var(--red-bd);background:var(--red-bg);}
+.stat-n{font-size:38px;font-weight:700;font-family:'DM Mono',monospace;line-height:1;}
+.stat-card.g .stat-n{color:var(--green);}
+.stat-card.o .stat-n{color:var(--orange);}
+.stat-card.r .stat-n{color:var(--red);}
+.stat-l{font-size:11px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+
+/* AI card */
+.ai-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:24px;margin-bottom:24px;position:relative;overflow:hidden;}
+.ai-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),#06b6d4);}
+.ai-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.ai-header h3{font-size:15px;font-weight:600;}
+.ai-badge{margin-left:auto;font-size:10px;font-weight:600;
+  padding:2px 9px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px;
+  background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.3);color:#c4b5fd;}
+.ai-text{font-size:13.5px;line-height:1.85;color:#a8b8d0;white-space:pre-wrap;}
+
+/* Toolbar */
+.toolbar{display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.toolbar h3{font-size:16px;font-weight:600;}
+.toolbar-btns{display:flex;gap:8px;}
+.btn-sm{background:var(--surface);border:1px solid var(--border);border-radius:9px;
+  color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;
+  cursor:pointer;padding:7px 13px;display:flex;align-items:center;gap:5px;transition:all .2s;}
+.btn-sm:hover{color:var(--text);border-color:var(--accent);}
+
+/* Cat tabs */
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.cat-tab{background:var(--surface2);border:1px solid var(--border);border-radius:20px;
+  padding:5px 13px;font-size:12px;font-weight:500;color:var(--muted);
+  cursor:pointer;transition:all .2s;user-select:none;}
+.cat-tab:hover{color:var(--text);border-color:var(--border2);}
+.cat-tab.active{background:var(--blue-bg);border-color:var(--blue-bd);color:#93c5fd;font-weight:600;}
+
+/* Params grid */
+.params-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-bottom:26px;}
+.param-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer;}
+.param-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.4);}
+.param-card.normal{border-left:3px solid var(--green);}
+.param-card.warning{border-left:3px solid var(--orange);}
+.param-card.critical{border-left:3px solid var(--red);}
+.pc-top{padding:16px 16px 0;display:flex;justify-content:space-between;align-items:flex-start;}
+.pc-cat{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.pc-lbl{font-size:13px;font-weight:600;color:var(--text);margin-top:3px;}
+.status-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+.status-pill.normal{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd);}
+.status-pill.warning{background:var(--orange-bg);color:var(--orange);border:1px solid var(--orange-bd);}
+.status-pill.critical{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd);animation:critpulse 1.5s ease-in-out infinite;}
+@keyframes critpulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+.pc-val-row{padding:10px 16px 4px;}
+.pc-val{font-size:32px;font-weight:700;font-family:'DM Mono',monospace;line-height:1;}
+.param-card.normal .pc-val{color:var(--green);}
+.param-card.warning .pc-val{color:var(--orange);}
+.param-card.critical .pc-val{color:var(--red);}
+.pc-unit{font-size:12px;color:var(--muted);}
+.range-wrap{padding:10px 16px 0;}
+.range-bar{height:5px;background:var(--surface2);border-radius:3px;position:relative;overflow:hidden;}
+.range-fill{position:absolute;top:0;left:0;height:100%;border-radius:3px;transition:width .7s ease;}
+.range-fill.normal{background:var(--green);}
+.range-fill.warning{background:var(--orange);}
+.range-fill.critical{background:var(--red);}
+.range-labels{display:flex;justify-content:space-between;margin-top:4px;font-size:9.5px;color:var(--muted2);font-family:'DM Mono',monospace;}
+.pc-desc{padding:8px 16px 14px;font-size:12px;color:var(--muted);line-height:1.45;}
+
+/* Detail Panel */
+.detail-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);}
+.detail-overlay.show{display:flex;align-items:flex-end;}
+@media(min-width:640px){.detail-overlay.show{align-items:center;justify-content:center;}}
+.detail-panel{background:var(--surface);border:1px solid var(--border2);
+  border-radius:20px 20px 0 0;padding:0;width:100%;max-height:90vh;overflow-y:auto;
+  animation:slideUp .25s ease;}
+@media(min-width:640px){.detail-panel{border-radius:20px;max-width:520px;animation:fadeScale .2s ease;}}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+@keyframes fadeScale{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:scale(1);}}
+.dp-header{position:sticky;top:0;background:var(--surface);padding:18px 22px 14px;
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;z-index:1;}
+.dp-hicon{font-size:28px;}
+.dp-htxt h3{font-size:16px;font-weight:700;}
+.dp-htxt p{font-size:11.5px;color:var(--muted);margin-top:1px;}
+.dp-close{margin-left:auto;background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--muted);
+  font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;flex-shrink:0;}
+.dp-close:hover{color:var(--text);border-color:var(--accent);}
+.dp-body{padding:20px 22px 28px;}
+.dp-valbadge{display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:10px 16px;margin-bottom:16px;}
+.dp-valbadge .val{font-size:28px;font-weight:700;font-family:'DM Mono',monospace;}
+.dp-valbadge.normal .val{color:var(--green);}
+.dp-valbadge.warning .val{color:var(--orange);}
+.dp-valbadge.critical .val{color:var(--red);}
+.dp-sec{margin-bottom:18px;}
+.dp-sec h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.dp-sec p{font-size:13px;color:#a0b0c8;line-height:1.65;}
+.tip-list,.cond-list{list-style:none;}
+.tip-list li,.cond-list li{font-size:12.5px;color:#8a9fc0;padding:5px 0;
+  border-bottom:1px solid var(--border);line-height:1.5;display:flex;gap:8px;}
+.tip-list li:last-child,.cond-list li:last-child{border:none;}
+.tip-list li::before{content:'→';color:var(--accent);flex-shrink:0;}
+.cond-list li::before{content:'•';color:var(--muted);flex-shrink:0;}
+.food-row{display:flex;gap:8px;flex-wrap:wrap;}
+.food-tag{font-size:11.5px;padding:3px 10px;border-radius:20px;font-weight:500;}
+.food-tag.eat{background:var(--green-bg);border:1px solid var(--green-bd);color:#6ee7b7;}
+.food-tag.avoid{background:var(--red-bg);border:1px solid var(--red-bd);color:#fca5a5;}
+.nrr{background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+  padding:10px 14px;display:flex;gap:20px;font-size:12.5px;flex-wrap:wrap;margin-bottom:16px;}
+.nrr-item{display:flex;flex-direction:column;gap:2px;}
+.nrr-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.nrr-val{font-weight:600;font-family:'DM Mono',monospace;color:var(--text);}
+
+/* OCR */
+.ocr-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:24px;}
+.ocr-head{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;}
+.ocr-head h4{font-size:12.5px;font-weight:600;color:var(--muted);flex:1;}
+.ocr-toggle{color:var(--muted);transition:transform .2s;}
+.ocr-head.open .ocr-toggle{transform:rotate(180deg);}
+.ocr-body{display:none;padding:14px 18px;}
+.ocr-body.open{display:block;}
+.ocr-text{font-family:'DM Mono',monospace;font-size:11px;line-height:1.8;color:var(--muted);
+  white-space:pre-wrap;word-break:break-word;max-height:220px;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.conf-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:2px 9px;color:var(--muted);}
+.conf-dot{width:6px;height:6px;border-radius:50%;}
+
+/* No params */
+.no-params{grid-column:1/-1;text-align:center;padding:48px 28px;
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;}
+.no-params .np-icon{font-size:44px;display:block;margin-bottom:14px;}
+.no-params h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.no-params p{font-size:13px;color:var(--muted);line-height:1.6;max-width:420px;margin:0 auto;}
+
+/* Disclaimer */
+.disclaimer{background:var(--blue-bg);border:1px solid var(--blue-bd);
+  border-radius:12px;padding:13px 17px;margin-bottom:36px;
+  display:flex;gap:10px;font-size:12px;color:#93c5fd;line-height:1.6;}
+
+@media(max-width:600px){
+  .stats-row{grid-template-columns:1fr 1fr 1fr;}
+  .params-grid{grid-template-columns:1fr;}
+  .hbadges{display:none;}
+}
+@media print{
+  body{background:#fff;color:#000;}
+  header,#uploadSection,.toolbar,.cat-tabs,.ocr-section,.disclaimer,.btn-sm,.hbadges{display:none!important;}
+  .param-card{break-inside:avoid;border:1px solid #ccc!important;background:#fff!important;}
+  .pc-val,.stat-n{color:#000!important;-webkit-text-fill-color:#000!important;}
+  .ai-card{background:#f5f5f5!important;color:#000!important;}
+  .ai-text{color:#333!important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Header -->
+<header>
+  <div class="hrow">
+    <div class="logo">🩺</div>
+    <div class="htxt">
+      <h1>AI Medical Report Simplifier</h1>
+      <p>Upload your blood test report — get a plain-English explanation instantly</p>
+    </div>
+    <div class="hbadges">
+      <span class="badge blue">25 Parameters</span>
+      <span class="badge green">OCR + AI</span>
+    </div>
+  </div>
+</header>
+
+<!-- Upload -->
+<div id="uploadSection">
+  <div class="drop-zone" id="dropZone">
+    <span class="drop-icon">📋</span>
+    <h3>Drop your medical report here</h3>
+    <p>or <span class="link" id="browseLink">browse to select a file</span></p>
+    <p style="margin-top:7px;font-size:12px;">Blood test reports, lab printouts — PDF or clear photo</p>
+    <div class="format-tags">
+      <span class="ftag">PDF</span><span class="ftag">JPG</span><span class="ftag">PNG</span>
+      <span class="ftag">TIFF</span><span class="ftag">BMP</span>
+    </div>
+    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.tiff,.tif,.bmp,.webp"/>
+  </div>
+
+  <div class="fp" id="filePreview">
+    <div class="fp-icon" id="fpIcon">📄</div>
+    <div class="fp-meta">
+      <div class="fp-name" id="fpName"></div>
+      <div class="fp-size" id="fpSize"></div>
+    </div>
+    <button class="fp-rm" id="fpRemove" title="Remove">✕</button>
+  </div>
+
+  <button class="btn-analyze" id="analyzeBtn" disabled>
+    <span>🔬</span><span id="analyzeBtnTxt">Analyze Report</span>
+  </button>
+</div>
+
+<!-- Error -->
+<div class="error-box" id="errorBox">
+  <span class="err-icon">⚠️</span>
+  <div>
+    <strong id="errorTitle">Error</strong><br/>
+    <span id="errorMsg"></span>
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="loading" id="loading">
+  <div class="spinner"></div>
+  <h3>Analyzing your report…</h3>
+  <p id="loadingMsg">This may take 15–45 seconds for image files</p>
+  <div class="progress-steps">
+    <div class="ps-item"><span class="ps-dot"></span>Extracting text via OCR</div>
+    <div class="ps-item"><span class="ps-dot" style="animation-delay:.4s"></span>Detecting values</div>
+    <div class="ps-item"><span class="ps-dot" style="animation-delay:.8s"></span>Generating AI summary</div>
+  </div>
+</div>
+
+<!-- Results -->
+<div id="results">
+  <div class="stats-row" id="statsRow"></div>
+  <div class="ai-card">
+    <div class="ai-header">
+      <span style="font-size:20px;">🤖</span>
+      <h3>AI Health Summary</h3>
+      <span class="ai-badge" id="aiBadge">Analyzing…</span>
+    </div>
+    <div class="ai-text" id="aiText"></div>
+  </div>
+  <div class="toolbar">
+    <h3 id="paramsTitle">Detected Parameters</h3>
+    <div class="toolbar-btns">
+      <button class="btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
+      <button class="btn-sm" id="resetBtn">↩ New Report</button>
+    </div>
+  </div>
+  <div class="cat-tabs" id="catTabs"></div>
+  <div class="params-grid" id="paramsGrid"></div>
+  <div class="ocr-section">
+    <div class="ocr-head" id="ocrHead">
+      <span>📝</span>
+      <h4>Raw Extracted Text (OCR Output)</h4>
+      <span id="confPill"></span>
+      <span class="ocr-toggle">▼</span>
+    </div>
+    <div class="ocr-body" id="ocrBody">
+      <div class="ocr-text" id="ocrText"></div>
+    </div>
+  </div>
+  <div class="disclaimer">
+    <span style="font-size:15px;flex-shrink:0;">ℹ️</span>
+    <span>For informational purposes only — not medical advice. Reference ranges are general adult values and may differ by lab, age, and sex. Always consult a qualified healthcare professional.</span>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- Detail Panel -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-panel">
+    <div class="dp-header">
+      <span class="dp-hicon" id="dpIcon"></span>
+      <div class="dp-htxt"><h3 id="dpTitle"></h3><p id="dpShort"></p></div>
+      <button class="dp-close" id="dpClose">✕</button>
+    </div>
+    <div class="dp-body" id="dpBody"></div>
+  </div>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let selectedFile  = null;
+let allParams     = {};
+let currentCat    = 'All';
+let isAnalyzing   = false;
+
+// ── DOM refs ───────────────────────────────────────────────────────────────
+const dropZone    = document.getElementById('dropZone');
+const fileInput   = document.getElementById('fileInput');
+const browseLink  = document.getElementById('browseLink');
+const filePreview = document.getElementById('filePreview');
+const fpIcon      = document.getElementById('fpIcon');
+const fpName      = document.getElementById('fpName');
+const fpSize      = document.getElementById('fpSize');
+const analyzeBtn  = document.getElementById('analyzeBtn');
+const analyzeTxt  = document.getElementById('analyzeBtnTxt');
+const errorBox    = document.getElementById('errorBox');
+const errorTitle  = document.getElementById('errorTitle');
+const errorMsg    = document.getElementById('errorMsg');
+const loadingEl   = document.getElementById('loading');
+const loadingMsg  = document.getElementById('loadingMsg');
+const resultsEl   = document.getElementById('results');
+const uploadSec   = document.getElementById('uploadSection');
+const detailOv    = document.getElementById('detailOverlay');
+
+// ── Drag / drop ────────────────────────────────────────────────────────────
+dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f) handleFile(f);
+});
+dropZone.addEventListener('click', e => {
+  if (e.target !== browseLink) fileInput.click();
+});
+browseLink.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+fileInput.addEventListener('change', () => { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+document.getElementById('fpRemove').addEventListener('click', clearFile);
+
+function handleFile(file) {
+  // Basic client-side size check
+  if (file.size > 15 * 1024 * 1024) {
+    showError('File Too Large', 'Maximum file size is 15 MB. Please compress the image and try again.');
+    return;
+  }
+  selectedFile = file;
+  const ext = file.name.split('.').pop().toLowerCase();
+  fpIcon.textContent = ext === 'pdf' ? '📕' : '🖼️';
+  fpName.textContent = file.name;
+  fpSize.textContent = fmtSize(file.size);
+  filePreview.classList.add('show');
+  analyzeBtn.disabled = false;
+  hideError();
+}
+
+function fmtSize(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+  return (b/1048576).toFixed(1) + ' MB';
+}
+
+function clearFile() {
+  selectedFile = null;
+  fileInput.value = '';
+  filePreview.classList.remove('show');
+  analyzeBtn.disabled = true;
+}
+
+// ── Analyze ────────────────────────────────────────────────────────────────
+analyzeBtn.addEventListener('click', analyze);
+
+async function analyze() {
+  if (!selectedFile || isAnalyzing) return;
+
+  isAnalyzing = true;
+  analyzeBtn.disabled = true;
+  analyzeTxt.textContent = 'Analyzing…';
+  hideError();
+  setLoading(true);
+  uploadSec.style.display = 'none';
+  resultsEl.classList.remove('show');
+
+  // Update loading message based on file type
+  const ext = selectedFile.name.split('.').pop().toLowerCase();
+  if (ext !== 'pdf') {
+    loadingMsg.textContent = 'Image OCR in progress — may take up to 60 seconds for large files';
+  }
+
+  const form = new FormData();
+  form.append('report', selectedFile);
+
+  // FIX: Use AbortController for timeout (90s for large images)
+  const controller = new AbortController();
+  const timeoutId  = setTimeout(() => controller.abort(), 90000);
+
+  try {
+    const res = await fetch('/api/analyze', {
+      method: 'POST',
+      body:   form,
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+
+    // FIX: Check content-type BEFORE calling .json()
+    const contentType = res.headers.get('content-type') || '';
+
+    if (!contentType.includes('application/json')) {
+      // Server returned HTML (crash page) — extract useful info
+      const htmlText = await res.text();
+      console.error('Non-JSON response:', htmlText.substring(0, 500));
+      throw new Error(`Server error (HTTP ${res.status}). Check your terminal for details.`);
+    }
+
+    // FIX: Wrap .json() in try/catch separately
+    let data;
+    try {
+      data = await res.json();
+    } catch (jsonErr) {
+      console.error('JSON parse error:', jsonErr);
+      throw new Error('Server returned invalid JSON. This usually means the server crashed during analysis. Check your terminal.');
+    }
+
+    // FIX: Check success flag AND HTTP status
+    if (!res.ok || data.success === false) {
+      throw new Error(data.error || `Server error (HTTP ${res.status})`);
+    }
+
+    renderResults(data);
+
+  } catch (err) {
+    clearTimeout(timeoutId);
+    uploadSec.style.display = 'block';
+
+    if (err.name === 'AbortError') {
+      showError('Request Timed Out', 'The analysis took too long (over 90 seconds). Try a smaller or clearer image, or a PDF instead.');
+    } else {
+      showError('Analysis Failed', err.message);
+    }
+  } finally {
+    setLoading(false);
+    isAnalyzing  = false;
+    analyzeBtn.disabled  = !selectedFile;
+    analyzeTxt.textContent = 'Analyze Report';
+  }
+}
+
+// ── Render Results ─────────────────────────────────────────────────────────
+function renderResults(data) {
+  allParams = data.parameters || {};
+
+  // Stats
+  const sr = document.getElementById('statsRow');
+  sr.innerHTML = `
+    <div class="stat-card g"><div class="stat-n">${data.stats?.normal   || 0}</div><div class="stat-l">✅ Normal</div></div>
+    <div class="stat-card o"><div class="stat-n">${data.stats?.warning  || 0}</div><div class="stat-l">⚠️ Warning</div></div>
+    <div class="stat-card r"><div class="stat-n">${data.stats?.critical || 0}</div><div class="stat-l">🚨 Critical</div></div>
+  `;
+
+  // AI text
+  document.getElementById('aiText').textContent  = data.explanation || 'No explanation available.';
+  document.getElementById('aiBadge').textContent = data.aiEnabled ? '✨ Claude AI' : '📋 Rule-based';
+
+  // Category tabs
+  const cats   = ['All', ...new Set(Object.values(allParams).map(p => p.category).filter(Boolean))];
+  const tabsEl = document.getElementById('catTabs');
+  tabsEl.innerHTML = cats.map(c =>
+    `<div class="cat-tab${c==='All'?' active':''}" data-cat="${escHtml(c)}">${escHtml(c)}</div>`
+  ).join('');
+  tabsEl.querySelectorAll('.cat-tab').forEach(t =>
+    t.addEventListener('click', function() {
+      tabsEl.querySelectorAll('.cat-tab').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+      renderGrid(this.dataset.cat);
+    })
+  );
+
+  document.getElementById('paramsTitle').textContent =
+    `Detected Parameters (${data.stats?.total || 0}) — click any card for details`;
+
+  renderGrid('All');
+
+  // OCR preview
+  document.getElementById('ocrText').textContent = data.extractedText || '';
+  if (data.ocrConfidence != null) {
+    const col = data.ocrConfidence > 80 ? '#10b981' : data.ocrConfidence > 60 ? '#f59e0b' : '#ef4444';
+    document.getElementById('confPill').innerHTML =
+      `<span class="conf-pill"><span class="conf-dot" style="background:${col}"></span>OCR: ${Math.round(data.ocrConfidence)}% confidence</span>`;
+  }
+
+  resultsEl.classList.add('show');
+  resultsEl.scrollIntoView({ behavior:'smooth' });
+}
+
+function renderGrid(cat) {
+  const grid     = document.getElementById('paramsGrid');
+  const entries  = Object.entries(allParams).filter(([,p]) => cat === 'All' || p.category === cat);
+
+  if (entries.length === 0) {
+    grid.innerHTML = `
+      <div class="no-params">
+        <span class="np-icon">🔍</span>
+        <h3>No parameters found in this category</h3>
+        <p>Try selecting "All" above, or upload a different report image.</p>
+      </div>`;
+    return;
+  }
+
+  entries.sort(([,a],[,b]) => ({critical:0,warning:1,normal:2}[a.status]||3) - ({critical:0,warning:1,normal:2}[b.status]||3));
+
+  grid.innerHTML = entries.map(([key, p]) => {
+    const pct = barPct(p.value, p.ranges?.normal);
+    return `
+      <div class="param-card ${p.status}" data-key="${escHtml(key)}">
+        <div class="pc-top">
+          <div>
+            <div class="pc-cat">${escHtml(p.category || '')}</div>
+            <div class="pc-lbl">${escHtml(p.label || key)}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+            <span style="font-size:20px;">${p.icon || '🔬'}</span>
+            <div class="status-pill ${p.status}">${statusEmoji(p.status)} ${p.status}</div>
+          </div>
+        </div>
+        <div class="pc-val-row">
+          <div class="pc-val">${p.value}</div>
+          <div class="pc-unit">${escHtml(p.unit || '')}</div>
+        </div>
+        <div class="range-wrap">
+          <div class="range-bar"><div class="range-fill ${p.status}" style="width:${pct}%"></div></div>
+          <div class="range-labels">
+            <span>${p.ranges?.normal?.min ?? ''}</span>
+            <span>Normal range</span>
+            <span>${(p.ranges?.normal?.max ?? 0) >= 999 ? '∞' : (p.ranges?.normal?.max ?? '')}</span>
+          </div>
+        </div>
+        <div class="pc-desc">${escHtml(p.description || '')}</div>
+      </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.param-card').forEach(card =>
+    card.addEventListener('click', () => openDetail(card.dataset.key))
+  );
+}
+
+function barPct(value, normal) {
+  if (!normal) return 10;
+  const max = (normal.max >= 999) ? value * 1.5 : normal.max * 1.35;
+  return Math.min(100, Math.max(4, (value / max) * 100));
+}
+
+function statusEmoji(s) { return {normal:'✅',warning:'⚠️',critical:'🚨'}[s] || ''; }
+
+// ── Detail Panel ───────────────────────────────────────────────────────────
+function openDetail(key) {
+  const p = allParams[key];
+  if (!p) return;
+
+  document.getElementById('dpIcon').textContent  = p.icon || '🔬';
+  document.getElementById('dpTitle').textContent = p.label;
+  document.getElementById('dpShort').textContent = p.short || p.unit;
+
+  const body = document.getElementById('dpBody');
+  let   html = `
+    <div class="dp-valbadge ${p.status}">
+      <span class="val">${p.value}</span>
+      <span style="font-size:13px;color:var(--muted)">${escHtml(p.unit)}</span>
+      <span class="status-pill ${p.status}" style="margin-left:8px">${statusEmoji(p.status)} ${p.status}</span>
+    </div>
+    <div class="nrr">
+      <div class="nrr-item"><span class="nrr-lbl">Your value</span><span class="nrr-val">${p.value} ${escHtml(p.unit)}</span></div>
+      <div class="nrr-item"><span class="nrr-lbl">Normal min</span><span class="nrr-val">${p.ranges?.normal?.min ?? '—'}</span></div>
+      <div class="nrr-item"><span class="nrr-lbl">Normal max</span><span class="nrr-val">${(p.ranges?.normal?.max ?? 0) >= 999 ? '∞' : (p.ranges?.normal?.max ?? '—')}</span></div>
+    </div>`;
+
+  if (p.description) {
+    html += `<div class="dp-sec"><h4>📖 What is ${escHtml(p.label)}?</h4><p>${escHtml(p.description)}</p></div>`;
+  }
+  if (p.meaning) {
+    html += `<div class="dp-sec"><h4>💡 What does your result mean?</h4><p>${escHtml(p.meaning)}</p></div>`;
+  }
+  if (p.tips?.length > 0) {
+    html += `<div class="dp-sec"><h4>✅ What you can do</h4><ul class="tip-list">${p.tips.map(t=>`<li>${escHtml(t)}</li>`).join('')}</ul></div>`;
+  }
+  if (p.related_conditions?.length > 0) {
+    html += `<div class="dp-sec"><h4>🏥 Possibly related to</h4><ul class="cond-list">${p.related_conditions.map(c=>`<li>${escHtml(c)}</li>`).join('')}</ul></div>`;
+  }
+  if (p.foods_to_eat?.length > 0) {
+    html += `<div class="dp-sec"><h4>🥗 Foods to eat more of</h4><div class="food-row">${p.foods_to_eat.map(f=>`<span class="food-tag eat">${escHtml(f)}</span>`).join('')}</div></div>`;
+  }
+  if (p.foods_to_avoid?.length > 0) {
+    html += `<div class="dp-sec"><h4>🚫 Foods to limit</h4><div class="food-row">${p.foods_to_avoid.map(f=>`<span class="food-tag avoid">${escHtml(f)}</span>`).join('')}</div></div>`;
+  }
+  html += `<p style="font-size:11.5px;color:var(--muted);margin-top:18px;border-top:1px solid var(--border);padding-top:12px;">⚕️ Always consult your doctor before making changes based on these results.</p>`;
+
+  body.innerHTML = html;
+  detailOv.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+detailOv.addEventListener('click', e => { if (e.target === detailOv) closeDetail(); });
+document.getElementById('dpClose').addEventListener('click', closeDetail);
+
+function closeDetail() {
+  detailOv.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ── OCR toggle ─────────────────────────────────────────────────────────────
+document.getElementById('ocrHead').addEventListener('click', () => {
+  document.getElementById('ocrHead').classList.toggle('open');
+  document.getElementById('ocrBody').classList.toggle('open');
+});
+
+// ── Reset ──────────────────────────────────────────────────────────────────
+document.getElementById('resetBtn').addEventListener('click', resetAll);
+function resetAll() {
+  resultsEl.classList.remove('show');
+  uploadSec.style.display = 'block';
+  clearFile();
+  hideError();
+  allParams = {};
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+function setLoading(on) { loadingEl.classList.toggle('show', on); }
+
+function showError(title, msg) {
+  errorTitle.textContent = title;
+  errorMsg.textContent   = msg;
+  errorBox.classList.add('show');
+}
+
+function hideError() { errorBox.classList.remove('show'); }
+
+function escHtml(str) {
+  return String(str || '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+</script>
+</body>
+</html>

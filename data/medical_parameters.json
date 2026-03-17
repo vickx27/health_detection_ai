@@ -1,0 +1,832 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "description": "Medical blood test parameters reference dataset for AI Medical Report Simplifier",
+    "source": "Standard clinical reference ranges (WHO / ICMR guidelines)",
+    "last_updated": "2025-01-01",
+    "disclaimer": "Ranges are general adult references. Individual lab ranges may vary."
+  },
+
+  "parameters": {
+
+    "hemoglobin": {
+      "id": "hemoglobin",
+      "label": "Hemoglobin",
+      "short": "Hb / HGB",
+      "unit": "g/dL",
+      "category": "Complete Blood Count",
+      "icon": "🩸",
+      "patterns": ["hemoglobin", "hgb", "hb"],
+      "ranges": {
+        "normal":   { "min": 12.0, "max": 17.5 },
+        "warning":  { "min": 10.0, "max": 19.0 },
+        "critical_low":  8.0,
+        "critical_high": 20.0
+      },
+      "gender_ranges": {
+        "male":   { "normal": { "min": 13.5, "max": 17.5 } },
+        "female": { "normal": { "min": 12.0, "max": 15.5 } }
+      },
+      "description": "Protein in red blood cells that carries oxygen throughout your body.",
+      "low_meaning": "Low hemoglobin (anemia) means your blood is carrying less oxygen. You may feel tired, dizzy, or short of breath.",
+      "high_meaning": "High hemoglobin can thicken your blood, increasing clot risk. Often seen in smokers or at high altitudes.",
+      "tips": {
+        "low": ["Eat iron-rich foods: spinach, lentils, red meat, fortified cereals", "Take iron supplements if prescribed", "Pair iron foods with vitamin C for better absorption", "Avoid tea/coffee right after meals"],
+        "high": ["Stay well hydrated", "Avoid smoking", "Consult doctor to rule out polycythemia"]
+      },
+      "related_conditions": {
+        "low": ["Iron deficiency anemia", "Vitamin B12 deficiency", "Thalassemia", "Chronic kidney disease"],
+        "high": ["Polycythemia vera", "Dehydration", "COPD", "Sleep apnea"]
+      },
+      "foods_to_eat":  ["Spinach", "Red meat", "Lentils", "Tofu", "Pumpkin seeds", "Quinoa"],
+      "foods_to_avoid": ["Excess tea", "Excess coffee", "High-calcium foods with iron meals"]
+    },
+
+    "glucose": {
+      "id": "glucose",
+      "label": "Blood Glucose (Fasting)",
+      "short": "FBS / Blood Sugar",
+      "unit": "mg/dL",
+      "category": "Metabolic Panel",
+      "icon": "🍬",
+      "patterns": ["fasting glucose", "blood glucose", "glucose", "blood sugar", "fbs", "fasting blood sugar"],
+      "ranges": {
+        "normal":   { "min": 70,  "max": 99  },
+        "warning":  { "min": 60,  "max": 125 },
+        "critical_low":  55,
+        "critical_high": 200
+      },
+      "description": "The amount of sugar in your blood after fasting for 8 hours.",
+      "low_meaning": "Low blood sugar (hypoglycemia) can cause shakiness, sweating, confusion. Needs immediate attention.",
+      "high_meaning": "High fasting glucose suggests pre-diabetes or diabetes. Requires lifestyle changes and medical follow-up.",
+      "tips": {
+        "low": ["Eat regular small meals", "Keep glucose tablets or juice handy", "Avoid skipping meals", "Consult doctor immediately if < 60"],
+        "high": ["Reduce refined sugar and white rice", "Walk 30 min daily", "Lose excess weight", "Monitor HbA1c with your doctor"]
+      },
+      "related_conditions": {
+        "low":  ["Hypoglycemia", "Insulinoma", "Adrenal insufficiency"],
+        "high": ["Pre-diabetes", "Type 2 Diabetes", "Gestational diabetes", "Metabolic syndrome"]
+      },
+      "foods_to_eat":  ["Whole grains", "Leafy vegetables", "Legumes", "Nuts", "Low-glycemic fruits"],
+      "foods_to_avoid": ["White rice", "Sugary drinks", "Refined flour", "Sweets", "Packaged snacks"]
+    },
+
+    "hba1c": {
+      "id": "hba1c",
+      "label": "HbA1c (Glycated Hemoglobin)",
+      "short": "HbA1c / A1c",
+      "unit": "%",
+      "category": "Metabolic Panel",
+      "icon": "📊",
+      "patterns": ["hba1c", "hb a1c", "a1c", "glycated hemoglobin", "glycosylated hemoglobin"],
+      "ranges": {
+        "normal":   { "min": 0,   "max": 5.6  },
+        "warning":  { "min": 5.7, "max": 6.4  },
+        "critical_low":  0,
+        "critical_high": 9.0
+      },
+      "description": "Shows your average blood sugar level over the past 2–3 months.",
+      "low_meaning": "Below normal range is generally not a concern.",
+      "high_meaning": "Above 6.5% indicates diabetes. Between 5.7–6.4% means pre-diabetes — act now with diet and exercise.",
+      "tips": {
+        "high": ["Exercise at least 150 minutes per week", "Reduce carbohydrate intake", "Lose 5–7% of body weight if overweight", "Check glucose levels regularly"]
+      },
+      "related_conditions": {
+        "high": ["Type 2 Diabetes", "Pre-diabetes", "Metabolic syndrome"]
+      },
+      "foods_to_eat":  ["Vegetables", "Beans", "Whole grains", "Fish", "Nuts"],
+      "foods_to_avoid": ["Sugary beverages", "White bread", "Candy", "Processed foods"]
+    },
+
+    "cholesterol": {
+      "id": "cholesterol",
+      "label": "Total Cholesterol",
+      "short": "Cholesterol",
+      "unit": "mg/dL",
+      "category": "Lipid Panel",
+      "icon": "🫀",
+      "patterns": ["total cholesterol", "cholesterol total", "cholesterol"],
+      "ranges": {
+        "normal":   { "min": 0,   "max": 200 },
+        "warning":  { "min": 200, "max": 239 },
+        "critical_low":  0,
+        "critical_high": 300
+      },
+      "description": "Total fat-like substance in your blood. Too much can clog arteries over time.",
+      "low_meaning": "Very low cholesterol is rare; can sometimes indicate malnutrition or liver issues.",
+      "high_meaning": "High cholesterol silently increases your risk of heart attack and stroke. No symptoms — only detected by blood test.",
+      "tips": {
+        "high": ["Eat more fiber: oats, beans, fruits", "Replace saturated fats with unsaturated (olive oil, nuts)", "Exercise 30 minutes most days", "Quit smoking", "Reduce alcohol"]
+      },
+      "related_conditions": {
+        "high": ["Atherosclerosis", "Heart disease", "Stroke", "Hypothyroidism"]
+      },
+      "foods_to_eat":  ["Oats", "Almonds", "Avocado", "Olive oil", "Fatty fish", "Flaxseeds"],
+      "foods_to_avoid": ["Butter", "Red meat (excess)", "Full-fat dairy", "Fried foods", "Trans fats"]
+    },
+
+    "hdl": {
+      "id": "hdl",
+      "label": "HDL Cholesterol",
+      "short": "HDL (Good Cholesterol)",
+      "unit": "mg/dL",
+      "category": "Lipid Panel",
+      "icon": "💚",
+      "patterns": ["hdl cholesterol", "hdl-c", "hdl"],
+      "ranges": {
+        "normal":   { "min": 40,  "max": 999 },
+        "warning":  { "min": 35,  "max": 999 },
+        "critical_low":  25,
+        "critical_high": 999
+      },
+      "description": "'Good' cholesterol — it carries bad cholesterol away from your arteries. Higher is better.",
+      "low_meaning": "Low HDL increases heart disease risk. The body has less protection against arterial buildup.",
+      "high_meaning": "High HDL is generally protective. Very high levels (>100) can sometimes indicate a genetic condition.",
+      "tips": {
+        "low": ["Exercise regularly — aerobic activity raises HDL most effectively", "Quit smoking", "Eat healthy fats: avocado, olive oil, nuts", "Reduce trans fats completely"]
+      },
+      "related_conditions": {
+        "low": ["Increased cardiovascular risk", "Metabolic syndrome", "Type 2 diabetes risk"]
+      },
+      "foods_to_eat":  ["Avocado", "Olive oil", "Fatty fish", "Walnuts", "Flaxseeds"],
+      "foods_to_avoid": ["Trans fats", "Refined carbs", "Sugary foods"]
+    },
+
+    "ldl": {
+      "id": "ldl",
+      "label": "LDL Cholesterol",
+      "short": "LDL (Bad Cholesterol)",
+      "unit": "mg/dL",
+      "category": "Lipid Panel",
+      "icon": "❤️",
+      "patterns": ["ldl cholesterol", "ldl-c", "ldl"],
+      "ranges": {
+        "normal":   { "min": 0,   "max": 100 },
+        "warning":  { "min": 100, "max": 159 },
+        "critical_low":  0,
+        "critical_high": 190
+      },
+      "description": "'Bad' cholesterol — builds up in artery walls creating plaques. Lower is better.",
+      "low_meaning": "Low LDL is generally desirable and reduces cardiovascular risk.",
+      "high_meaning": "High LDL increases risk of heart attack and stroke. Lifestyle changes and possibly medication needed.",
+      "tips": {
+        "high": ["Reduce saturated and trans fats", "Increase soluble fiber (oats, beans)", "Exercise regularly", "Consider plant sterols (fortified foods)", "Statin medication if prescribed"]
+      },
+      "related_conditions": {
+        "high": ["Coronary artery disease", "Stroke", "Peripheral artery disease", "Familial hypercholesterolemia"]
+      },
+      "foods_to_eat":  ["Oats", "Barley", "Beans", "Nuts", "Fruits with pectin"],
+      "foods_to_avoid": ["Cheese", "Butter", "Fatty meats", "Coconut oil (excess)", "Packaged cookies"]
+    },
+
+    "triglycerides": {
+      "id": "triglycerides",
+      "label": "Triglycerides",
+      "short": "TG / Triglycerides",
+      "unit": "mg/dL",
+      "category": "Lipid Panel",
+      "icon": "🔬",
+      "patterns": ["triglycerides", "triglyceride", "tg", "trigs"],
+      "ranges": {
+        "normal":   { "min": 0,   "max": 150 },
+        "warning":  { "min": 150, "max": 199 },
+        "critical_low":  0,
+        "critical_high": 500
+      },
+      "description": "Type of fat in your blood. High levels often result from eating too many carbohydrates and sugars.",
+      "low_meaning": "Low triglycerides are fine.",
+      "high_meaning": "Very high triglycerides increase risk of heart disease and pancreatitis.",
+      "tips": {
+        "high": ["Cut sugary drinks and sweets", "Reduce refined carbs", "Limit alcohol", "Exercise regularly", "Eat omega-3 rich foods"]
+      },
+      "related_conditions": {
+        "high": ["Metabolic syndrome", "Type 2 diabetes", "Pancreatitis", "Hypothyroidism"]
+      },
+      "foods_to_eat":  ["Fatty fish (salmon, mackerel)", "Chia seeds", "Walnuts", "Leafy greens"],
+      "foods_to_avoid": ["Alcohol", "Sugary drinks", "White bread", "Sweets", "Fruit juice (excess)"]
+    },
+
+    "platelet": {
+      "id": "platelet",
+      "label": "Platelet Count",
+      "short": "PLT",
+      "unit": "thou/µL",
+      "category": "Complete Blood Count",
+      "icon": "🔵",
+      "patterns": ["platelet count", "platelets", "plt"],
+      "ranges": {
+        "normal":   { "min": 150, "max": 400 },
+        "warning":  { "min": 100, "max": 450 },
+        "critical_low":  50,
+        "critical_high": 1000
+      },
+      "description": "Tiny cell fragments that help stop bleeding by forming clots.",
+      "low_meaning": "Low platelets (thrombocytopenia) means your blood clots slowly — bruising and bleeding may occur more easily.",
+      "high_meaning": "High platelets (thrombocytosis) can cause abnormal clotting, raising stroke and clot risk.",
+      "tips": {
+        "low": ["Avoid aspirin/ibuprofen without medical advice", "Eat papaya leaf extract (consult doctor)", "Include vitamin K foods: leafy greens", "Avoid alcohol"],
+        "high": ["Stay hydrated", "Low-dose aspirin if prescribed", "Consult doctor for underlying cause"]
+      },
+      "related_conditions": {
+        "low":  ["Dengue fever", "ITP (immune thrombocytopenia)", "Bone marrow disorders", "Viral infections"],
+        "high": ["Iron deficiency anemia", "Infection", "Inflammatory conditions", "Essential thrombocythemia"]
+      },
+      "foods_to_eat":  ["Papaya", "Leafy greens", "Pomegranate", "Kiwi", "Wheatgrass"],
+      "foods_to_avoid": ["Alcohol", "Quinine (tonic water in excess)", "Processed foods"]
+    },
+
+    "wbc": {
+      "id": "wbc",
+      "label": "WBC (White Blood Cells)",
+      "short": "WBC / TLC",
+      "unit": "thou/µL",
+      "category": "Complete Blood Count",
+      "icon": "🛡️",
+      "patterns": ["wbc", "white blood cells", "white blood count", "leukocytes", "tlc", "total leukocyte"],
+      "ranges": {
+        "normal":   { "min": 4.5,  "max": 11.0 },
+        "warning":  { "min": 3.0,  "max": 15.0 },
+        "critical_low":  2.0,
+        "critical_high": 30.0
+      },
+      "description": "Immune cells that fight bacteria, viruses, and infections in your body.",
+      "low_meaning": "Low WBC (leukopenia) weakens your immune system, making you more vulnerable to infections.",
+      "high_meaning": "High WBC usually means your body is fighting an active infection or inflammation.",
+      "tips": {
+        "low": ["Avoid crowded places during illness season", "Practice good hand hygiene", "Eat zinc and vitamin C rich foods", "Consult doctor — may need bone marrow evaluation"],
+        "high": ["Rest and stay hydrated", "Identify and treat underlying infection", "Avoid smoking", "Seek medical evaluation if persistently high"]
+      },
+      "related_conditions": {
+        "low":  ["Viral infections", "Bone marrow disorders", "Autoimmune diseases", "Chemotherapy effects"],
+        "high": ["Bacterial infection", "Inflammation", "Leukemia (if very high)", "Stress response"]
+      },
+      "foods_to_eat":  ["Citrus fruits", "Bell peppers", "Broccoli", "Garlic", "Ginger", "Turmeric"],
+      "foods_to_avoid": ["Alcohol (excess)", "Processed meats", "Sugary foods"]
+    },
+
+    "rbc": {
+      "id": "rbc",
+      "label": "RBC (Red Blood Cells)",
+      "short": "RBC",
+      "unit": "mil/µL",
+      "category": "Complete Blood Count",
+      "icon": "🔴",
+      "patterns": ["rbc", "red blood cells", "red blood count", "erythrocytes"],
+      "ranges": {
+        "normal":   { "min": 4.0, "max": 5.9 },
+        "warning":  { "min": 3.5, "max": 6.2 },
+        "critical_low":  3.0,
+        "critical_high": 7.0
+      },
+      "gender_ranges": {
+        "male":   { "normal": { "min": 4.5, "max": 5.9 } },
+        "female": { "normal": { "min": 4.0, "max": 5.2 } }
+      },
+      "description": "Red blood cells carry oxygen from your lungs to all parts of your body.",
+      "low_meaning": "Low RBC causes anemia — fatigue, paleness, shortness of breath are common symptoms.",
+      "high_meaning": "High RBC thickens the blood, raising clotting risk. Common in smokers and at high altitudes.",
+      "tips": {
+        "low": ["Increase iron, B12, and folate intake", "Treat underlying cause with doctor's guidance"],
+        "high": ["Stay well hydrated", "Consult doctor to rule out polycythemia vera"]
+      },
+      "related_conditions": {
+        "low":  ["Iron deficiency anemia", "B12/folate deficiency", "Thalassemia", "Chronic disease"],
+        "high": ["Polycythemia vera", "Dehydration", "Lung disease", "High altitude adaptation"]
+      },
+      "foods_to_eat":  ["Red meat (lean)", "Liver", "Lentils", "Spinach", "Fortified cereals"],
+      "foods_to_avoid": ["Excess alcohol", "Foods that inhibit iron absorption"]
+    },
+
+    "hematocrit": {
+      "id": "hematocrit",
+      "label": "Hematocrit (HCT/PCV)",
+      "short": "HCT / PCV",
+      "unit": "%",
+      "category": "Complete Blood Count",
+      "icon": "🧪",
+      "patterns": ["hematocrit", "haematocrit", "hct", "pcv", "packed cell volume"],
+      "ranges": {
+        "normal":   { "min": 36, "max": 52 },
+        "warning":  { "min": 30, "max": 56 },
+        "critical_low":  25,
+        "critical_high": 60
+      },
+      "description": "Percentage of your blood made up of red blood cells.",
+      "low_meaning": "Low hematocrit indicates anemia — your blood has fewer red cells than needed.",
+      "high_meaning": "High hematocrit thickens the blood, raising clot risk.",
+      "tips": {
+        "low": ["Increase iron and B12 intake", "Treat underlying cause"],
+        "high": ["Stay hydrated", "Consult doctor"]
+      },
+      "related_conditions": {
+        "low":  ["Anemia", "Blood loss", "Bone marrow failure"],
+        "high": ["Dehydration", "Polycythemia", "Lung disease"]
+      },
+      "foods_to_eat":  ["Iron-rich foods", "Leafy greens", "Legumes"],
+      "foods_to_avoid": ["Alcohol", "Caffeine excess"]
+    },
+
+    "vitaminD": {
+      "id": "vitaminD",
+      "label": "Vitamin D",
+      "short": "Vit D / 25-OH-D",
+      "unit": "ng/mL",
+      "category": "Vitamins & Minerals",
+      "icon": "☀️",
+      "patterns": ["vitamin d", "vit d", "vit. d", "25-oh vitamin d", "25-hydroxyvitamin d", "25(oh)d"],
+      "ranges": {
+        "normal":   { "min": 30,  "max": 100 },
+        "warning":  { "min": 20,  "max": 100 },
+        "critical_low":  10,
+        "critical_high": 150
+      },
+      "description": "Essential for strong bones, immune function, and mood regulation. Made by skin in sunlight.",
+      "low_meaning": "Very common in India. Low vitamin D causes weak bones, fatigue, muscle pain, and lowered immunity.",
+      "high_meaning": "Vitamin D toxicity (very rare) from excess supplementation — causes nausea, weakness, kidney issues.",
+      "tips": {
+        "low": ["Get 15–20 min of morning sunlight daily", "Take Vitamin D3 supplements as prescribed (often 60,000 IU weekly)", "Eat fatty fish, egg yolks, fortified milk", "Retest after 3 months of supplementation"]
+      },
+      "related_conditions": {
+        "low":  ["Osteoporosis", "Rickets", "Frequent infections", "Depression", "Muscle weakness"],
+        "high": ["Hypercalcemia", "Kidney stones", "Toxicity from over-supplementation"]
+      },
+      "foods_to_eat":  ["Salmon", "Tuna", "Egg yolks", "Fortified milk", "Mushrooms (sun-exposed)"],
+      "foods_to_avoid": ["No specific foods to avoid — focus on adding Vitamin D sources"]
+    },
+
+    "vitaminB12": {
+      "id": "vitaminB12",
+      "label": "Vitamin B12",
+      "short": "B12 / Cobalamin",
+      "unit": "pg/mL",
+      "category": "Vitamins & Minerals",
+      "icon": "🧠",
+      "patterns": ["vitamin b12", "vitamin b-12", "b12", "b-12", "cobalamin", "cyanocobalamin"],
+      "ranges": {
+        "normal":   { "min": 200, "max": 900 },
+        "warning":  { "min": 150, "max": 1000 },
+        "critical_low":  100,
+        "critical_high": 2000
+      },
+      "description": "Essential for nerve function, DNA synthesis, and red blood cell production. Mainly from animal foods.",
+      "low_meaning": "B12 deficiency is extremely common in vegetarians/vegans in India. Causes fatigue, tingling in hands/feet, memory issues, and anemia.",
+      "high_meaning": "Elevated B12 is usually from supplements and is not dangerous. Rarely can indicate liver disease.",
+      "tips": {
+        "low": ["Take B12 supplements (methylcobalamin preferred)", "Eat dairy, eggs, fish, meat", "Vegetarians especially need supplementation", "B12 injections may be needed for severe deficiency"]
+      },
+      "related_conditions": {
+        "low":  ["Megaloblastic anemia", "Peripheral neuropathy", "Cognitive decline", "Depression"]
+      },
+      "foods_to_eat":  ["Eggs", "Milk", "Yogurt", "Fish", "Chicken", "Fortified cereals"],
+      "foods_to_avoid": ["Excess alcohol (depletes B12 absorption)"]
+    },
+
+    "vitaminB9": {
+      "id": "vitaminB9",
+      "label": "Folate (Vitamin B9)",
+      "short": "Folate / Folic Acid",
+      "unit": "ng/mL",
+      "category": "Vitamins & Minerals",
+      "icon": "🌿",
+      "patterns": ["folate", "folic acid", "vitamin b9", "b9"],
+      "ranges": {
+        "normal":   { "min": 2.7, "max": 17.0 },
+        "warning":  { "min": 2.0, "max": 17.0 },
+        "critical_low":  1.5,
+        "critical_high": 999
+      },
+      "description": "Essential for DNA formation, cell growth, and is critical during pregnancy.",
+      "low_meaning": "Low folate causes megaloblastic anemia, fatigue, and neural tube defects in pregnancy.",
+      "high_meaning": "High folate from supplements is generally safe.",
+      "tips": {
+        "low": ["Take folic acid supplement (essential in pregnancy)", "Eat leafy greens daily", "Include legumes, citrus fruits, fortified grains"]
+      },
+      "related_conditions": {
+        "low":  ["Megaloblastic anemia", "Neural tube defects (pregnancy)", "Cardiovascular disease"]
+      },
+      "foods_to_eat":  ["Spinach", "Broccoli", "Lentils", "Chickpeas", "Oranges", "Asparagus"],
+      "foods_to_avoid": ["Excess alcohol (blocks folate absorption)"]
+    },
+
+    "tsh": {
+      "id": "tsh",
+      "label": "TSH (Thyroid Stimulating Hormone)",
+      "short": "TSH",
+      "unit": "mIU/L",
+      "category": "Thyroid Function",
+      "icon": "🦋",
+      "patterns": ["tsh", "thyroid stimulating hormone", "thyrotropin"],
+      "ranges": {
+        "normal":   { "min": 0.4, "max": 4.0 },
+        "warning":  { "min": 0.1, "max": 6.0 },
+        "critical_low":  0.01,
+        "critical_high": 10.0
+      },
+      "description": "Controls how much thyroid hormone your thyroid gland makes. An indicator of thyroid health.",
+      "low_meaning": "Low TSH = overactive thyroid (hyperthyroidism). Symptoms: weight loss, rapid heartbeat, anxiety, sweating.",
+      "high_meaning": "High TSH = underactive thyroid (hypothyroidism). Very common in women. Symptoms: fatigue, weight gain, cold sensitivity, hair loss.",
+      "tips": {
+        "low":  ["Take anti-thyroid medication as prescribed", "Limit iodine-rich foods temporarily", "Avoid excessive caffeine"],
+        "high": ["Take levothyroxine if prescribed", "Take thyroid medicine on empty stomach", "Retest TSH every 3–6 months", "Selenium-rich foods may help"]
+      },
+      "related_conditions": {
+        "low":  ["Hyperthyroidism", "Graves' disease", "Toxic nodular goiter"],
+        "high": ["Hypothyroidism", "Hashimoto's thyroiditis", "Iodine deficiency"]
+      },
+      "foods_to_eat":  ["Brazil nuts (selenium)", "Iodized salt", "Seaweed (moderate)", "Fish"],
+      "foods_to_avoid": ["Raw cruciferous vegetables in excess (hypothyroid)", "Soy in excess", "Gluten (if Hashimoto's)"]
+    },
+
+    "t3": {
+      "id": "t3",
+      "label": "T3 (Triiodothyronine)",
+      "short": "Total T3",
+      "unit": "ng/dL",
+      "category": "Thyroid Function",
+      "icon": "🔺",
+      "patterns": ["t3", "triiodothyronine", "total t3"],
+      "ranges": {
+        "normal":   { "min": 80,  "max": 200 },
+        "warning":  { "min": 60,  "max": 220 },
+        "critical_low":  40,
+        "critical_high": 300
+      },
+      "description": "Active thyroid hormone that controls metabolism, heart rate, and energy levels.",
+      "low_meaning": "Low T3 indicates hypothyroidism — metabolism slows down causing fatigue and weight gain.",
+      "high_meaning": "High T3 indicates hyperthyroidism — metabolism speeds up causing weight loss and heart palpitations.",
+      "tips": {
+        "low":  ["Thyroid hormone replacement therapy", "Iodine-adequate diet"],
+        "high": ["Anti-thyroid medications", "Consult endocrinologist"]
+      },
+      "related_conditions": {
+        "low":  ["Hypothyroidism", "Malnutrition"],
+        "high": ["Hyperthyroidism", "Graves' disease"]
+      },
+      "foods_to_eat":  ["Iodized salt", "Seafood", "Dairy (moderate)"],
+      "foods_to_avoid": ["Excess raw cruciferous vegetables (goitrogens)"]
+    },
+
+    "t4": {
+      "id": "t4",
+      "label": "T4 (Thyroxine)",
+      "short": "Total T4",
+      "unit": "µg/dL",
+      "category": "Thyroid Function",
+      "icon": "🔶",
+      "patterns": ["t4", "thyroxine", "total t4"],
+      "ranges": {
+        "normal":   { "min": 5.0, "max": 12.0 },
+        "warning":  { "min": 4.0, "max": 14.0 },
+        "critical_low":  2.0,
+        "critical_high": 20.0
+      },
+      "description": "Storage form of thyroid hormone, converted to active T3 in tissues.",
+      "low_meaning": "Low T4 suggests hypothyroidism.",
+      "high_meaning": "High T4 suggests hyperthyroidism.",
+      "tips": {
+        "low":  ["Levothyroxine medication as prescribed"],
+        "high": ["Consult endocrinologist for treatment"]
+      },
+      "related_conditions": {
+        "low":  ["Hypothyroidism"],
+        "high": ["Hyperthyroidism", "Thyroid nodules"]
+      },
+      "foods_to_eat":  ["Selenium foods", "Iodized salt"],
+      "foods_to_avoid": ["Excess goitrogens if hypothyroid"]
+    },
+
+    "creatinine": {
+      "id": "creatinine",
+      "label": "Creatinine",
+      "short": "Creatinine / Creat",
+      "unit": "mg/dL",
+      "category": "Kidney Function",
+      "icon": "🫘",
+      "patterns": ["creatinine", "creat", "serum creatinine"],
+      "ranges": {
+        "normal":   { "min": 0.6, "max": 1.2 },
+        "warning":  { "min": 0.5, "max": 1.8 },
+        "critical_low":  0.3,
+        "critical_high": 3.0
+      },
+      "gender_ranges": {
+        "male":   { "normal": { "min": 0.7, "max": 1.2 } },
+        "female": { "normal": { "min": 0.5, "max": 1.1 } }
+      },
+      "description": "Waste product your kidneys filter out. High levels indicate kidneys are not working well.",
+      "low_meaning": "Low creatinine is usually not concerning — often seen in people with low muscle mass.",
+      "high_meaning": "High creatinine means kidneys are struggling to filter waste. Can indicate CKD, dehydration, or muscle damage.",
+      "tips": {
+        "high": ["Drink adequate water (2–3 liters/day)", "Reduce protein intake if directed", "Avoid NSAIDs (ibuprofen) without medical advice", "Control blood pressure and blood sugar", "Consult nephrologist if persistently high"]
+      },
+      "related_conditions": {
+        "high": ["Chronic kidney disease (CKD)", "Acute kidney injury", "Dehydration", "Rhabdomyolysis", "Diabetes nephropathy"]
+      },
+      "foods_to_eat":  ["Cauliflower", "Blueberries", "Egg whites", "Garlic", "Olive oil"],
+      "foods_to_avoid": ["High protein diet", "Red meat (excess)", "Dairy (excess)", "High sodium foods"]
+    },
+
+    "bun": {
+      "id": "bun",
+      "label": "BUN (Blood Urea Nitrogen)",
+      "short": "BUN / Urea",
+      "unit": "mg/dL",
+      "category": "Kidney Function",
+      "icon": "💧",
+      "patterns": ["bun", "blood urea nitrogen", "blood urea", "urea nitrogen", "urea"],
+      "ranges": {
+        "normal":   { "min": 7,  "max": 20 },
+        "warning":  { "min": 5,  "max": 30 },
+        "critical_low":  3,
+        "critical_high": 50
+      },
+      "description": "Measures urea in blood — a waste product from protein metabolism filtered by kidneys.",
+      "low_meaning": "Low BUN can indicate malnutrition, liver disease, or overhydration.",
+      "high_meaning": "High BUN suggests impaired kidney function or dehydration. Often assessed alongside creatinine.",
+      "tips": {
+        "high": ["Increase water intake", "Reduce dietary protein if advised", "Monitor with creatinine levels"]
+      },
+      "related_conditions": {
+        "high": ["Kidney disease", "Dehydration", "High protein diet", "GI bleeding"],
+        "low":  ["Malnutrition", "Liver failure", "SIADH"]
+      },
+      "foods_to_eat":  ["Adequate fluids", "Low-protein alternatives if directed"],
+      "foods_to_avoid": ["Excess red meat", "High-protein supplements without guidance"]
+    },
+
+    "sodium": {
+      "id": "sodium",
+      "label": "Sodium (Na)",
+      "short": "Na / Sodium",
+      "unit": "mEq/L",
+      "category": "Electrolytes",
+      "icon": "🧂",
+      "patterns": ["sodium", "na", "serum sodium", "s. sodium"],
+      "ranges": {
+        "normal":   { "min": 136, "max": 145 },
+        "warning":  { "min": 130, "max": 150 },
+        "critical_low":  120,
+        "critical_high": 160
+      },
+      "description": "Electrolyte that regulates fluid balance, blood pressure, and nerve/muscle function.",
+      "low_meaning": "Low sodium (hyponatremia): headache, nausea, confusion, seizures in severe cases.",
+      "high_meaning": "High sodium (hypernatremia): thirst, dry mouth, confusion — often from dehydration.",
+      "tips": {
+        "low":  ["Increase salt in diet if cleared by doctor", "Treat underlying cause (vomiting, excessive water intake, diuretics)"],
+        "high": ["Drink adequate water", "Reduce salt and processed food intake"]
+      },
+      "related_conditions": {
+        "low":  ["Hyponatremia", "Heart failure", "SIADH", "Liver cirrhosis"],
+        "high": ["Dehydration", "Diabetes insipidus", "Hyperaldosteronism"]
+      },
+      "foods_to_eat":  ["Adequate water", "Fruits and vegetables"],
+      "foods_to_avoid": ["High-sodium processed foods (if high)", "Restricting fluids (if high sodium)"]
+    },
+
+    "potassium": {
+      "id": "potassium",
+      "label": "Potassium (K)",
+      "short": "K / Potassium",
+      "unit": "mEq/L",
+      "category": "Electrolytes",
+      "icon": "🍌",
+      "patterns": ["potassium", "serum potassium", "s. potassium", "s.k"],
+      "ranges": {
+        "normal":   { "min": 3.5, "max": 5.0 },
+        "warning":  { "min": 3.0, "max": 5.5 },
+        "critical_low":  2.5,
+        "critical_high": 6.5
+      },
+      "description": "Electrolyte critical for heart rhythm, muscle contractions, and kidney function.",
+      "low_meaning": "Low potassium (hypokalemia): muscle weakness, cramps, irregular heartbeat. Can be dangerous.",
+      "high_meaning": "High potassium (hyperkalemia): muscle weakness, dangerous heart arrhythmias. Seek immediate care.",
+      "tips": {
+        "low":  ["Eat bananas, potatoes, oranges, spinach", "Potassium supplements if prescribed", "Check diuretic medication with doctor"],
+        "high": ["Avoid potassium-rich foods temporarily", "Avoid potassium supplements", "Consult doctor immediately if > 6.0"]
+      },
+      "related_conditions": {
+        "low":  ["Hypokalemia", "Diuretic use", "Diarrhea/vomiting", "Malnutrition"],
+        "high": ["Hyperkalemia", "Kidney failure", "Addison's disease", "Excessive supplementation"]
+      },
+      "foods_to_eat":  ["Bananas", "Potatoes", "Spinach", "Oranges", "Tomatoes"],
+      "foods_to_avoid": ["Excess potassium if high: bananas, oranges, potatoes"]
+    },
+
+    "uric_acid": {
+      "id": "uric_acid",
+      "label": "Uric Acid",
+      "short": "Uric Acid",
+      "unit": "mg/dL",
+      "category": "Metabolic Panel",
+      "icon": "🦴",
+      "patterns": ["uric acid", "serum uric acid", "s.uric acid", "urate"],
+      "ranges": {
+        "normal":   { "min": 2.5, "max": 7.0 },
+        "warning":  { "min": 2.0, "max": 8.0 },
+        "critical_low":  1.5,
+        "critical_high": 10.0
+      },
+      "gender_ranges": {
+        "male":   { "normal": { "min": 3.4, "max": 7.0 } },
+        "female": { "normal": { "min": 2.4, "max": 6.0 } }
+      },
+      "description": "Waste product from purine metabolism. High levels lead to gout (painful joint crystals).",
+      "low_meaning": "Very low uric acid is usually not clinically significant.",
+      "high_meaning": "High uric acid causes gout attacks (severe joint pain, usually big toe), kidney stones, and kidney damage over time.",
+      "tips": {
+        "high": ["Drink 2–3 liters water daily", "Avoid red meat and organ meats", "Avoid alcohol especially beer", "Reduce fructose (sugary drinks)", "Eat cherries — they help lower uric acid", "Medication (allopurinol) if prescribed"]
+      },
+      "related_conditions": {
+        "high": ["Gout", "Kidney stones", "Hypertension", "Metabolic syndrome"]
+      },
+      "foods_to_eat":  ["Cherries", "Low-fat dairy", "Vegetables", "Coffee (moderate)", "Water"],
+      "foods_to_avoid": ["Red meat", "Organ meats", "Shellfish", "Beer/alcohol", "Sugary drinks", "Fructose corn syrup"]
+    },
+
+    "iron": {
+      "id": "iron",
+      "label": "Serum Iron",
+      "short": "Iron / Fe",
+      "unit": "µg/dL",
+      "category": "Vitamins & Minerals",
+      "icon": "⚙️",
+      "patterns": ["serum iron", "s.iron", "iron", "fe"],
+      "ranges": {
+        "normal":   { "min": 60,  "max": 170 },
+        "warning":  { "min": 40,  "max": 200 },
+        "critical_low":  20,
+        "critical_high": 300
+      },
+      "description": "Mineral essential for making hemoglobin. Low iron is the most common nutritional deficiency worldwide.",
+      "low_meaning": "Low serum iron causes iron deficiency anemia: fatigue, paleness, brittle nails, hair loss, poor concentration.",
+      "high_meaning": "High iron (hemochromatosis or excess supplementation) damages liver, heart, and pancreas.",
+      "tips": {
+        "low":  ["Take iron supplements as prescribed (preferably ferrous sulfate)", "Eat iron-rich foods", "Pair with vitamin C for better absorption", "Avoid tea/coffee within 1 hour of iron intake"],
+        "high": ["Stop iron supplements", "Consult doctor for hemochromatosis evaluation", "Therapeutic phlebotomy if needed"]
+      },
+      "related_conditions": {
+        "low":  ["Iron deficiency anemia", "Malabsorption", "Chronic blood loss"],
+        "high": ["Hemochromatosis", "Liver disease", "Excess supplementation"]
+      },
+      "foods_to_eat":  ["Spinach", "Lentils", "Chickpeas", "Pumpkin seeds", "Red meat (lean)", "Tofu"],
+      "foods_to_avoid": ["Tea with meals", "Coffee with meals", "Calcium-rich foods with iron meals", "Antacids"]
+    },
+
+    "ferritin": {
+      "id": "ferritin",
+      "label": "Ferritin",
+      "short": "Ferritin",
+      "unit": "ng/mL",
+      "category": "Vitamins & Minerals",
+      "icon": "🗄️",
+      "patterns": ["ferritin", "serum ferritin"],
+      "ranges": {
+        "normal":   { "min": 12,  "max": 300 },
+        "warning":  { "min": 10,  "max": 400 },
+        "critical_low":  5,
+        "critical_high": 1000
+      },
+      "gender_ranges": {
+        "male":   { "normal": { "min": 24,  "max": 336 } },
+        "female": { "normal": { "min": 11,  "max": 307 } }
+      },
+      "description": "Protein that stores iron in your body. The best indicator of iron stores.",
+      "low_meaning": "Low ferritin = iron stores are depleted even if hemoglobin is normal yet. Causes hair loss, fatigue, and impaired immunity.",
+      "high_meaning": "High ferritin can indicate inflammation, liver disease, or hemochromatosis.",
+      "tips": {
+        "low":  ["Iron supplementation as prescribed", "Identify cause of iron loss (GI bleeding, heavy periods)", "Dietary iron increase"],
+        "high": ["Consult doctor", "Reduce iron intake", "Rule out liver disease or hemochromatosis"]
+      },
+      "related_conditions": {
+        "low":  ["Iron deficiency", "Anemia", "Heavy menstrual bleeding"],
+        "high": ["Hemochromatosis", "Liver disease", "Chronic inflammation", "Ferritinemia"]
+      },
+      "foods_to_eat":  ["Same as iron: spinach, lentils, meat"],
+      "foods_to_avoid": ["Excess red meat if ferritin is high"]
+    },
+
+    "alt": {
+      "id": "alt",
+      "label": "ALT (Liver Enzyme)",
+      "short": "ALT / SGPT",
+      "unit": "U/L",
+      "category": "Liver Function",
+      "icon": "🟡",
+      "patterns": ["alt", "sgpt", "alanine aminotransferase", "alanine transaminase"],
+      "ranges": {
+        "normal":   { "min": 0,  "max": 40 },
+        "warning":  { "min": 40, "max": 80 },
+        "critical_low":  0,
+        "critical_high": 200
+      },
+      "description": "Enzyme mainly found in the liver. Elevated ALT signals liver cell damage.",
+      "low_meaning": "Low ALT is fine and has no clinical significance.",
+      "high_meaning": "High ALT means liver cells are damaged or inflamed. Can be from fatty liver, alcohol, viral hepatitis, or medications.",
+      "tips": {
+        "high": ["Avoid alcohol completely", "Reduce fat and sugar intake (fatty liver is very common)", "Avoid unnecessary medications/supplements", "Exercise regularly to reduce liver fat", "Retest after 3 months with lifestyle changes"]
+      },
+      "related_conditions": {
+        "high": ["Non-alcoholic fatty liver disease (NAFLD)", "Alcoholic hepatitis", "Viral hepatitis (B, C)", "Drug-induced liver injury"]
+      },
+      "foods_to_eat":  ["Coffee (protective for liver)", "Garlic", "Turmeric", "Leafy greens", "Fatty fish"],
+      "foods_to_avoid": ["Alcohol", "Fried foods", "High fructose corn syrup", "Excess paracetamol"]
+    },
+
+    "ast": {
+      "id": "ast",
+      "label": "AST (Liver/Heart Enzyme)",
+      "short": "AST / SGOT",
+      "unit": "U/L",
+      "category": "Liver Function",
+      "icon": "🟠",
+      "patterns": ["ast", "sgot", "aspartate aminotransferase", "aspartate transaminase"],
+      "ranges": {
+        "normal":   { "min": 0,  "max": 40 },
+        "warning":  { "min": 40, "max": 80 },
+        "critical_low":  0,
+        "critical_high": 200
+      },
+      "description": "Enzyme found in the liver, heart, and muscles. Elevated with liver or heart damage.",
+      "low_meaning": "Low AST is not concerning.",
+      "high_meaning": "High AST alongside ALT strongly indicates liver disease. Isolated AST elevation can indicate heart or muscle damage.",
+      "tips": {
+        "high": ["Same as ALT: alcohol abstinence, fatty liver diet", "Rule out heart disease if AST > ALT significantly", "Retest after lifestyle changes"]
+      },
+      "related_conditions": {
+        "high": ["Liver disease", "Myocardial infarction (heart attack)", "Muscle injury", "Hemolysis"]
+      },
+      "foods_to_eat":  ["Same as ALT: liver-protective foods"],
+      "foods_to_avoid": ["Alcohol", "Fatty and fried foods"]
+    },
+
+    "bilirubin": {
+      "id": "bilirubin",
+      "label": "Total Bilirubin",
+      "short": "Bilirubin",
+      "unit": "mg/dL",
+      "category": "Liver Function",
+      "icon": "🟡",
+      "patterns": ["total bilirubin", "bilirubin total", "bilirubin", "t.bili"],
+      "ranges": {
+        "normal":   { "min": 0.1, "max": 1.2 },
+        "warning":  { "min": 0.1, "max": 2.0 },
+        "critical_low":  0,
+        "critical_high": 5.0
+      },
+      "description": "Yellow pigment from broken-down red blood cells, processed by the liver. High levels cause jaundice.",
+      "low_meaning": "Low bilirubin has no clinical significance.",
+      "high_meaning": "High bilirubin causes jaundice (yellowing of skin/eyes). Indicates liver dysfunction or increased red blood cell breakdown.",
+      "tips": {
+        "high": ["Avoid alcohol completely", "Stay hydrated", "Seek immediate medical evaluation", "Avoid fasting"]
+      },
+      "related_conditions": {
+        "high": ["Hepatitis", "Liver cirrhosis", "Gallstones", "Hemolysis", "Gilbert's syndrome (benign)"]
+      },
+      "foods_to_eat":  ["Water", "Fruits", "Vegetables"],
+      "foods_to_avoid": ["Alcohol", "Fatty foods", "Foods high in iron"]
+    },
+
+    "calcium": {
+      "id": "calcium",
+      "label": "Serum Calcium",
+      "short": "Ca / Calcium",
+      "unit": "mg/dL",
+      "category": "Electrolytes",
+      "icon": "🦷",
+      "patterns": ["serum calcium", "calcium", "s.calcium", "ca"],
+      "ranges": {
+        "normal":   { "min": 8.5, "max": 10.5 },
+        "warning":  { "min": 8.0, "max": 11.0 },
+        "critical_low":  7.0,
+        "critical_high": 13.0
+      },
+      "description": "Essential for strong bones, teeth, muscle contraction, and nerve signals.",
+      "low_meaning": "Low calcium (hypocalcemia): muscle cramps, tingling, tetany. Often linked to low Vitamin D.",
+      "high_meaning": "High calcium (hypercalcemia): fatigue, nausea, kidney stones, confusion. Often from hyperparathyroidism.",
+      "tips": {
+        "low":  ["Take calcium + Vitamin D supplements together", "Eat dairy, broccoli, almonds, sesame seeds"],
+        "high": ["Stay hydrated", "Consult doctor to check parathyroid hormone (PTH)", "Limit calcium supplements"]
+      },
+      "related_conditions": {
+        "low":  ["Hypocalcemia", "Vitamin D deficiency", "Hypoparathyroidism"],
+        "high": ["Hyperparathyroidism", "Kidney stones", "Cancer", "Sarcoidosis"]
+      },
+      "foods_to_eat":  ["Milk", "Yogurt", "Cheese", "Broccoli", "Almonds", "Sesame seeds (til)"],
+      "foods_to_avoid": ["Excess oxalate foods with calcium (spinach + milk)", "High phosphate foods if high calcium"]
+    }
+  },
+
+  "health_tips_general": {
+    "exercise": "Aim for 30 minutes of moderate activity (brisk walking, cycling, swimming) at least 5 days a week.",
+    "water": "Drink 2.5–3 liters of water daily. More if you exercise or live in a hot climate.",
+    "sleep": "7–9 hours of quality sleep supports hormone balance, immunity, and metabolism.",
+    "stress": "Chronic stress raises cortisol, blood sugar, and blood pressure. Practice yoga, meditation, or deep breathing.",
+    "smoking": "Smoking damages every organ system. Quitting is the single best thing you can do for your health.",
+    "alcohol": "Limit alcohol: max 1 unit/day for women, 2 units/day for men. Zero is safer."
+  },
+
+  "test_report_sample": {
+    "description": "Sample text that would appear in a typical blood test report (for testing OCR extraction)",
+    "sample_text": "PATIENT: Sample Patient\nAGE: 35 | GENDER: Male\n\n=== COMPLETE BLOOD COUNT ===\nHemoglobin (Hb): 11.2 g/dL\nRBC: 3.9 mil/µL\nWBC: 12.5 thou/µL\nPlatelet Count: 95 thou/µL\nHematocrit (HCT): 34 %\n\n=== METABOLIC PANEL ===\nFasting Glucose (FBS): 118 mg/dL\nHbA1c: 6.1 %\nTotal Cholesterol: 215 mg/dL\nHDL Cholesterol: 38 mg/dL\nLDL Cholesterol: 145 mg/dL\nTriglycerides: 175 mg/dL\nUric Acid: 8.5 mg/dL\n\n=== LIVER FUNCTION ===\nALT (SGPT): 52 U/L\nAST (SGOT): 45 U/L\nTotal Bilirubin: 0.9 mg/dL\n\n=== KIDNEY FUNCTION ===\nCreatinine: 1.5 mg/dL\nBUN: 25 mg/dL\n\n=== THYROID ===\nTSH: 5.8 mIU/L\n\n=== VITAMINS ===\nVitamin D: 18 ng/mL\nVitamin B12: 185 pg/mL\nFolate: 3.2 ng/mL\nSerum Iron: 55 µg/dL\nFerritin: 8 ng/mL\n\n=== ELECTROLYTES ===\nSodium (Na): 138 mEq/L\nPotassium (K): 4.2 mEq/L\nCalcium (Ca): 9.1 mg/dL"
+  }
+}
